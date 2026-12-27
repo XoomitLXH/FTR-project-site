@@ -2,9 +2,9 @@
 
 [Project page](https://xoomitlxh.github.io/FTR-project-site/) · [Source code ZIP](https://github.com/XoomitLXH/FTR-project-site/releases/latest/download/ftr-anonymized.zip)
 
-The interactive walkthrough applies an illustrative STR F2 ratio reversal to recorded Omni3D-Bench q13 measurements. The four scenes are ARKitScenes images from the paper. The case viewer uses the rounded results in the paper.
+The four ARKitScenes replays use rounded Omni3D-Bench measurements from the paper. Each illustrates one injected STR fault, either omitted focal length (F1) or reversed ratio (F2). Figures 1 and 3 are displayed in full with optional interactive walkthroughs.
 
-The website uses precomputed [SlimSAM](https://huggingface.co/Xenova/slimsam-77-uniform) masks for q13 and [Depth Anything V2 Small](https://huggingface.co/onnx-community/depth-anything-v2-small) maps for all four scenes. The depth probe samples relative inverse depth normalized per image, with nearer points taking higher values. The metric values used in the calculation come from the recorded trace. No model runs in the browser.
+The website uses precomputed [SlimSAM](https://huggingface.co/Xenova/slimsam-77-uniform) masks and [Depth Anything V2 Small](https://huggingface.co/onnx-community/depth-anything-v2-small) maps for all four scenes. The depth probe samples relative inverse depth normalized per image, with nearer points taking higher values. The metric values used in the calculation come from the recorded trace. No model runs in the browser.
 
 The tables in experiments.js use the paper’s reported values for each STR fault, the ablations and the Omni3D-Bench evaluations. Aggregate values retain the published precision.
 

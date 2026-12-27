@@ -6,8 +6,8 @@
   <title>FTR · Failure-Guided Tool Refinement</title>
   <meta name="description" content="Repairing Reusable Visual Libraries from Execution Feedback. Explore depth measurements, execution traces and tool repairs on Omni3D-Bench and STR.">
   <link rel="icon" href="assets/favicon.svg">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="script.js"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="script.js?v=3"></script>
   <script defer src="experiments.js"></script>
 </head>
 <body id="top">
@@ -57,19 +57,19 @@
             <div class="scan"></div>
             <div class="probe" aria-hidden="true"><i></i><span></span></div>
             <div class="model-id"><span>SlimSAM</span><span>Depth Anything V2</span></div>
-            <span class="label upper">Cabinets <b id="upper"></b></span>
-            <span class="label lower">Washer <b id="lower"></b></span>
+            <span class="label upper">Cabinets <b id="upper" class="replay-upper"></b></span>
+            <span class="label lower">Washer <b id="lower" class="replay-lower"></b></span>
           </div>
           <div class="trace">
-            <div class="trace-head">Execution trace <span id="position"></span></div>
-            <div id="steps"></div>
-            <div id="explain" aria-live="off"></div>
+            <div class="trace-head">Execution trace <span id="position" class="replay-position"></span></div>
+            <div id="steps" class="replay-steps"></div>
+            <div id="explain" class="replay-explain" aria-live="off"></div>
           </div>
         </div>
         <div class="controls">
-          <button id="toggle" aria-label="Pause replay"><svg><use href="#pause"/></svg></button>
+          <button id="toggle" class="replay-toggle" aria-label="Pause replay"><svg><use href="#pause"/></svg></button>
           <div class="timeline" aria-label="Playback stages"></div>
-          <span id="time"></span>
+          <span id="time" class="replay-time"></span>
         </div>
       </div>
       <figcaption>The replay applies STR’s F2 fault to q13. SlimSAM masks and Depth Anything V2 relative depth are visual aids. The calculation uses the recorded Omni3D-Bench widths and metric depths.</figcaption>
@@ -87,48 +87,62 @@
 <section id="failures">
   <div class="wrap">
     <h2><span>01</span> Where does the error start?</h2>
-    <p class="lead">The program picks the right chair and the right reference bed. It even returns a number. Follow the units inside the measurement function to see why that number cannot be a length.</p>
-    <div class="experiment calibration">
-      <div class="example">
-        <a class="zoom" href="assets/chair.webp"><img src="assets/chair.webp" alt="The leftmost chair and a bed labeled 2.2 m in the paper’s calibration example" loading="lazy" width="615" height="444"></a>
-        <p>If the bed is 2.2 m long, how long is the leftmost chair?</p>
-      </div>
-      <div class="inspect">
-        <div id="repair" class="switch" role="group" aria-label="Calibration version">
-          <button>Broken function</button><button>Apply repair</button>
+    <p class="lead">The program finds the right chair and bed. Why does its answer have the wrong units?</p>
+    <figure class="paper">
+      <a class="zoom" href="assets/calibration.webp"><img src="assets/calibration.webp" alt="A bed provides the reference length for a chair. Reversing the focal length formula gives the wrong units." loading="lazy" width="2202" height="1071"></a>
+      <figcaption><span><b>Figure 1.</b> A calibration error inside the shared measurement function.</span><a class="expand" href="assets/calibration.webp" data-alt="A bed provides the reference length for a chair. Reversing the focal length formula gives the wrong units."><svg><use href="#plus"/></svg>Enlarge</a></figcaption>
+    </figure>
+    <details class="walkthrough">
+      <summary>Try the calibration repair</summary>
+      <div class="experiment calibration">
+        <div class="example">
+          <a class="zoom" href="assets/chair.webp"><img src="assets/chair.webp" alt="The leftmost chair and a bed labeled 2.2 m in the paper’s calibration example" loading="lazy" width="615" height="444"></a>
+          <p>If the bed is 2.2 m long, how long is the leftmost chair?</p>
         </div>
-        <div id="calculation" aria-live="polite"></div>
+        <div class="inspect">
+          <div id="repair" class="switch" role="group" aria-label="Calibration version">
+            <button>Broken function</button><button>Apply repair</button>
+          </div>
+          <div id="calculation" aria-live="polite"></div>
+        </div>
       </div>
-    </div>
-    <div class="source-line"><span>Only the focal length calculation changes. The caller and final division stay the same.</span><a class="expand" href="assets/calibration.webp" data-alt="The hidden calibration error and the shared correction"><svg><use href="#plus"/></svg>View paper figure</a></div>
+    </details>
   </div>
 </section>
 <section class="band" id="method">
   <div class="wrap">
     <h2><span>02</span> How FTR repairs a visual tool</h2>
-    <p class="lead">The perception library supplies detections and depths. FTR revises the functions that turn those observations into measurements and counts. Select a step to follow a ratio repair.</p>
-    <div class="experiment process">
-      <div id="workflow" role="group" aria-label="Refinement steps">
-        <button>Group failures</button><button>Diagnose</button><button>Write candidates</button><button>Evaluate</button><button>Review &amp; reuse</button>
+    <p class="lead">FTR uses execution feedback to revise the functions that turn detections and depth estimates into measurements and counts.</p>
+    <figure class="paper">
+      <a class="zoom" href="assets/method.webp"><img src="assets/method.webp" alt="FTR groups failures, diagnoses a shared tool, evaluates candidate repairs and reviews the result before reuse." loading="lazy" width="2250" height="1490"></a>
+      <figcaption><span><b>Figure 3.</b> From failed executions to a reusable visual tool.</span><a class="expand" href="assets/method.webp" data-alt="FTR groups failures, diagnoses a shared tool, evaluates candidate repairs and reviews the result before reuse."><svg><use href="#plus"/></svg>Enlarge</a></figcaption>
+    </figure>
+    <details class="walkthrough">
+      <summary>Follow a ratio repair in five steps</summary>
+      <div class="experiment process">
+        <div id="workflow" role="group" aria-label="Refinement steps">
+          <button>Group failures</button><button>Diagnose</button><button>Write candidates</button><button>Evaluate</button><button>Review &amp; reuse</button>
+        </div>
+        <div id="stepDetail" aria-live="polite"></div>
       </div>
-      <div id="stepDetail" aria-live="polite"></div>
-    </div>
-    <div class="source-line"><span>Illustrative walkthrough · STR fault F2</span><a class="expand" href="assets/method.webp" data-alt="FTR diagnosis, candidate construction, evaluation and critic panel"><svg><use href="#plus"/></svg>View paper figure</a></div>
+      <p class="walk-note">Illustrative walkthrough · STR fault F2</p>
+    </details>
   </div>
 </section>
 
 <section id="tasks">
   <div class="wrap">
     <h2><span>03</span> Tasks and execution traces</h2>
-    <p class="lead">Four Omni3D-Bench questions use two shared functions. The first two use the upper median of the height estimates. The other two divide sums of depth-weighted extents. Choose a scene to inspect the calculation.</p>
+    <p class="lead">Choose a scene to replay the measurement. Follow the depth probe, then see how a missing focal length (F1) or an inverted ratio (F2) changes the answer.</p>
     <div id="cases" aria-label="Choose a scene" role="group"></div>
-    <div id="record" aria-live="polite"></div>
+    <div id="record"></div>
+    <div class="answer" aria-live="polite"></div>
     <div class="depth-controls">
       <label for="blend">RGB</label><input type="range" id="blend" min="0" max="100" value="0" aria-label="Reveal relative depth"><label for="blend">Depth</label>
       <button id="depthToggle">Show depth</button>
     </div>
-    <div class="depth-note">Drag to compare the original scene with Depth Anything V2. <span>Far <i></i> Near</span></div>
-    <div class="source-line"><span>Omni3D-Bench · ARKitScenes · Rounded paper values</span><a class="expand" href="assets/omni.webp"><svg><use href="#plus"/></svg>View full paper figure</a></div>
+    <div class="depth-note">Drag to compare RGB and relative depth. Press play to resume. <span>Far <i></i> Near</span></div>
+    <div class="source-line"><span>The faults are illustrative. SlimSAM masks and relative depth maps visualize the scene. Measurements and results use rounded values from the paper.</span><a class="expand" href="assets/omni.webp"><svg><use href="#plus"/></svg>View full paper figure</a></div>
   </div>
 </section>
 <section class="band" id="results">
