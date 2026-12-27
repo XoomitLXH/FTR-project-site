@@ -1,22 +1,17 @@
-# FTR project page
+# Failure-Guided Tool Refinement
 
-Static project website for Failure Trajectory Refinement, with an interactive browser-side walkthrough and an overview of the STR benchmark.
+[Project page](https://xoomitlxh.github.io/FTR-project-site/) · [Source code ZIP](https://github.com/XoomitLXH/FTR-project-site/releases/latest/download/ftr-anonymized.zip)
 
-## Live page
+The page replays recorded Omni3D-Bench measurements and illustrates an STR F2 ratio reversal on q13. The colored silhouettes are explanatory overlays. No model runs in the browser. The four scene previews come from the paper’s Omni3D-Bench figure and show ARKitScenes imagery. Values in the case viewer follow the paper’s rounded results.
 
-After GitHub Pages finishes its first deployment, the site will be available at <https://xoomitlxh.github.io/FTR-project-site/>.
+To preview the public files locally, run the following commands in the repository.
 
-## Local preview
-
-```bash
-python3 -m http.server 8765
+```sh
+mkdir -p /tmp/ftr-preview
+cp -R index.html script.js style.css assets /tmp/ftr-preview/
+python3 -m http.server 8765 --bind 127.0.0.1 --directory /tmp/ftr-preview
 ```
 
-Open <http://127.0.0.1:8765/>.
+Open <http://127.0.0.1:8765/>. GitHub Pages deploys the main branch automatically.
 
-## Releases
-
-- FTR source code is published as a GitHub Release asset.
-- The STR images will be hosted separately. Add that URL to `index.html` when ready. The supplied benchmark references SUN RGB-D, KITTI, and ARKitScenes images, so this repository does not include those files.
-
-The walkthrough is an illustrative browser animation. It does not run a segmentation or reasoning model. The original source folders supplied for preparation remain unchanged.
+STR is hosted separately. When the external link is available, replace the span with id `dataset` in index.html with a link. Keep the dataset and release archives outside the public site.

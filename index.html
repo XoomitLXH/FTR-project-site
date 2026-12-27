@@ -1,40 +1,144 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Failure Trajectory Refinement — diagnose systematic perception failures and refine reusable capabilities from trajectory evidence.">
-  <title>FTR — Failure Trajectory Refinement</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FTR · Failure-Guided Tool Refinement</title>
+  <meta name="description" content="Repairing Reusable Visual Libraries from Execution Feedback. Explore depth measurements, execution traces and tool repairs on Omni3D-Bench and STR.">
+  <link rel="icon" href="assets/favicon.svg">
   <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
 </head>
-<body>
-<header class="topbar"><a class="brand" href="#top"><span class="brandmark">F</span> FTR</a><nav><a href="#method">Method</a><a href="#demo">Interactive demo</a><a href="#data">STR dataset</a><a href="#release">Code</a></nav><a class="nav-cta" href="#release">Get the release <span>↗</span></a></header>
-<main id="top">
-  <section class="hero wrap">
-    <div class="eyebrow"><i></i> OPEN RESEARCH · PERCEPTION & REASONING</div>
-    <h1>When a system fails,<br><em>make the trajectory teach it.</em></h1>
-    <p class="hero-copy">FTR diagnoses recurring errors across failed visual reasoning traces, then refines reusable capabilities with evidence, critique, and targeted tests.</p>
-    <div class="hero-actions"><a class="button primary" href="#release">Explore the release <span>↗</span></a><a class="button quiet" href="#demo"><span class="play">▶</span> See the process</a></div>
-    <div class="hero-visual" aria-label="Illustration of visual evidence flowing through diagnosis and refinement">
-      <div class="visual-grid"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-      <div class="scene-card"><div class="scene-top"><span>VISUAL INPUT</span><span class="live-dot"></span></div><div class="room-scene"><img src="assets/demo-scene.svg" alt="Example indoor scene from the STR dataset"><svg class="seg-overlay" viewBox="0 0 730 530" preserveAspectRatio="none"><path class="mask mask-blue" d="M390 145 L486 155 L494 333 L384 330 Z"/><path class="mask mask-mint" d="M494 180 L605 187 L610 360 L494 348 Z"/><path class="box-line" d="M390 145h96v188h-102z M494 180h111v180H494z"/><circle class="point" cx="440" cy="250" r="5"/><circle class="point mint-point" cx="550" cy="270" r="5"/></svg><span class="tag tag-a">reference · bottle</span><span class="tag tag-b">target · glass</span></div><div class="scene-caption"><span>Input image</span><span>Object regions <b>+</b> depth cues</span></div></div>
-      <div class="flow-node node-one"><span class="node-icon">◎</span><div><b>Trace evidence</b><small>Question · tools · output</small></div></div><div class="flow-node node-two"><span class="node-icon amber">⌁</span><div><b>Diagnose pattern</b><small>Shared failure mechanism</small></div></div><div class="flow-node node-three"><span class="node-icon green">✓</span><div><b>Refine capability</b><small>Review · test · reuse</small></div></div><div class="flow-line"></div>
-      <div class="hero-foot"><span>STR · SAMPLE SCENE</span><span>FAILURE → EVIDENCE → REFINEMENT</span></div>
+<body id="top">
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-4m5 4V5m5 11V8"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+</svg>
+<header><div class="wrap">
+  <a class="brand" href="#top"><img src="assets/favicon.svg" alt="" width="29">FTR</a>
+  <nav aria-label="Sections">
+    <a href="#failures">Failure</a><a href="#method">Method</a><a href="#tasks">Tasks</a><a href="#results">Results</a><a href="#release">Code</a>
+  </nav>
+</div></header>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <a class="brand" href="#demo"><img src="assets/favicon.svg" width="49" alt="">FTR</a>
+    <h1>Failure-Guided Tool Refinement<span>Repairing Reusable Visual Libraries <br>from Execution Feedback</span></h1>
+    <p class="authors">Anonymous Authors</p>
+    <div class="links">
+      <a class="pill dark" href="https://github.com/XoomitLXH/FTR-project-site/releases/latest/download/ftr-anonymized.zip"><svg><use href="#code"/></svg>Code</a>
+      <a class="pill" href="#tasks"><svg><use href="#grid"/></svg>Tasks</a>
+      <a class="pill" href="#results"><svg><use href="#chart"/></svg>Results</a>
     </div>
-    <div class="metrics"><div><strong>500</strong><span>STR questions</span></div><div><strong>9</strong><span>admitted fault conditions</span></div><div><strong>3</strong><span>reasoning families</span></div><div class="metric-note">Built around systematic failure<br>patterns in visual measurement.</div></div>
-  </section>
-  <section class="section wrap" id="method"><div class="section-head"><div><div class="eyebrow">THE IDEA</div><h2>From repeated failure to reusable fix.</h2></div><p>One wrong answer is an outcome. A family of similar traces can expose the mechanism behind it.</p></div>
-    <div class="steps"><article><div class="step-num">01 <span>OBSERVE</span></div><div class="step-icon blue">⌕</div><h3>Collect trajectories</h3><p>Group failed programs by capability family and inspect questions, tool calls, and returned values.</p><div class="mini-code">trace<sub>1</sub> · trace<sub>2</sub> · trace<sub>n</sub></div></article><article><div class="step-num">02 <span>DIAGNOSE</span></div><div class="step-icon orange">⌁</div><h3>Find the shared cause</h3><p>Propose a mechanism from trace evidence, then challenge the diagnosis with counter-evidence.</p><div class="mini-code">hypothesis <b>↔</b> critique</div></article><article><div class="step-num">03 <span>REFINE</span></div><div class="step-icon green">↗</div><h3>Test a focused change</h3><p>Review candidate capabilities against contracts, units, scope, and sanity checks before reuse.</p><div class="mini-code">candidate → review → reuse</div></article></div>
-  </section>
-  <section class="demo-section" id="demo"><div class="wrap"><div class="section-head"><div><div class="eyebrow">INTERACTIVE WALKTHROUGH</div><h2>See where the reasoning goes wrong.</h2></div><p>Switch between stages to follow one measurement example from visual cues to diagnosis and correction.</p></div>
-    <div class="demo-card"><div class="demo-tabs" role="tablist"><button class="active" data-stage="0">01 · Perceive</button><button data-stage="1">02 · Diagnose</button><button data-stage="2">03 · Refine</button><div class="demo-status"><i></i> CONCEPTUAL WALKTHROUGH</div></div>
-      <div class="demo-content"><div class="demo-image"><img src="assets/demo-scene.svg" alt="Indoor RGB scene"><svg class="demo-svg" viewBox="0 0 730 530" preserveAspectRatio="none"><path class="demo-mask mask-blue" d="M390 145 L486 155 L494 333 L384 330 Z"/><path class="demo-mask mask-mint" d="M494 180 L605 187 L610 360 L494 348 Z"/><path class="demo-box" d="M390 145h96v188h-102z M494 180h111v180H494z"/><path class="depth-line" d="M440 250 L550 270"/><circle class="point" cx="440" cy="250" r="5"/><circle class="point mint-point" cx="550" cy="270" r="5"/></svg><div class="img-chip">RGB + depth cues</div></div>
-        <div class="demo-panel"><div class="panel-kicker" id="panelKicker">STAGE 01 / VISUAL EVIDENCE</div><h3 id="panelTitle">Ground the objects.</h3><p id="panelText">Locate the reference and target in the scene. Their measured extents and depth cues become inputs to the visual question.</p><div class="question-box"><span>EXAMPLE QUESTION</span><p>“What is the ratio of the length of the bottle to the length of the glass?”</p></div><div class="trace-list"><div><span class="trace-dot blue-dot"></span><span id="traceOne">Reference object · bottle</span><b id="traceOneVal">region found</b></div><div><span class="trace-dot green-dot"></span><span id="traceTwo">Target object · glass</span><b id="traceTwoVal">region found</b></div><div class="trace-result"><span id="traceResultLabel">Observed evidence</span><b id="traceResult">two object regions + geometry</b></div></div><div class="step-controls"><button id="prev" disabled>← Previous</button><button id="next">Next stage <span>→</span></button></div></div></div>
-      <div class="demo-bottom"><span><i></i> Illustrative UI · not a live model inference</span><span>Click stages above to explore</span></div>
+    <figure id="demo">
+      <div class="player" data-step="0">
+        <div class="question"><strong>Omni3D-Bench · q13</strong><h2>How wide are the upper cabinets compared with the washing machine?</h2></div>
+        <div class="screen">
+          <div class="scene">
+            <img src="assets/q13.webp" alt="Kitchen with wall cabinets above a washing machine" fetchpriority="high" width="1100" height="825">
+            <svg class="overlay" viewBox="0 0 384 288" aria-hidden="true">
+              <g class="masks">
+                <path fill="#3684ff" d="M105 0H306L305 57 109 69Z"/>
+                <path fill="#12c6a0" d="M174 156L299 172 291 288H174Z"/>
+              </g>
+              <g class="boxes">
+                <rect x="104" y=".8" width="218.6" height="69.4" stroke="#69afff"/>
+                <rect x="171" y="156.6" width="126.2" height="130.4" stroke="#45ecbf"/>
+              </g>
+              <g class="measure">
+                <path d="M104 49v10m0-5h218.6m0-5v10M171 263v10m0-5h126.2m0-5v10"/>
+              </g>
+              <g class="markers">
+                <circle cx="210" cy="35" r="4"/><circle cx="230" cy="219" r="4"/>
+              </g>
+            </svg>
+            <div class="scan"></div>
+            <span class="label upper">Cabinets <b id="upper"></b></span>
+            <span class="label lower">Washer <b id="lower"></b></span>
+          </div>
+          <div class="trace">
+            <div class="trace-head">Execution trace <span id="position"></span></div>
+            <div id="steps"></div>
+            <div id="explain" aria-live="off"></div>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="toggle" aria-label="Pause replay"><svg><use href="#pause"/></svg></button>
+          <div class="timeline" aria-label="Playback stages"></div>
+          <span id="time"></span>
+        </div>
+      </div>
+      <figcaption>Recorded boxes and depths from Omni3D-Bench. The masks are illustrative. This replay applies STR’s F2 ratio reversal to q13 to show how the shared function changes.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="band" id="failures">
+  <div class="wrap">
+    <h2><span>01</span> Where does the error start?</h2>
+    <p class="lead">A program asks for the length of a chair, using a bed as a ruler. The function runs and returns a number. Only the nested trace shows that the calibration ratio is upside down.</p>
+    <figure>
+      <a class="zoom" href="assets/calibration.webp"><img src="assets/calibration.webp" alt="A bed of known length calibrates a chair measurement. Inverting the focal scale produces inverse pixels. The repair restores pixels." width="2202" height="1071" loading="lazy"></a>
+      <figcaption><b>Hidden calibration error.</b> The caller and the final division stay the same. Changing how the function computes focal length restores the unit of the answer to meters.</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="method">
+  <div class="wrap">
+    <h2><span>02</span> How FTR repairs a visual tool</h2>
+    <p class="lead">When several programs fail at the same operation, FTR inspects their nested calls together. It changes the shared function while keeping the detector and depth estimator fixed.</p>
+    <figure>
+      <a class="zoom" href="assets/method.webp"><img src="assets/method.webp" loading="lazy" width="2250" height="1490" alt="FTR groups failures, diagnoses a common computation, writes configurable function skeletons and evaluates candidates before critic review."></a>
+      <figcaption><b>Library refinement.</b> A language model proposes function skeletons. FTR tests their configurations on development questions. Critics check units or contracts, scope and sanity before later programs can reuse the strongest candidate.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="band" id="tasks">
+  <div class="wrap">
+    <h2><span>03</span> Tasks and execution traces</h2>
+    <p class="lead">Four Omni3D-Bench questions use two shared functions. The first two use the upper median of the height estimates. The other two divide sums of depth-weighted extents. Choose a scene to inspect the calculation.</p>
+    <div id="cases" aria-label="Choose a scene" role="group"></div>
+    <div id="record" aria-live="polite"></div>
+    <div class="source-line"><span>Omni3D-Bench · ARKitScenes · Rounded paper values</span><a class="expand" href="assets/omni.webp"><svg><use href="#plus"/></svg>View full paper figure</a></div>
+  </div>
+</section>
+<section id="results">
+  <div class="wrap">
+    <h2><span>04</span> Results</h2>
+    <h3>Does the repair transfer to new images?</h3>
+    <p class="lead">On the image split, accuracy on questions whose images were held out from refinement rose from <b>11.52%</b> to <b class="green">19.53%</b>. Across all 500 questions, accuracy rose from 28.40% to 34.26%.</p>
+    <figure class="plot">
+      <div class="legend"><b>Omni3D-Bench accuracy</b><span>Empty library</span><span>FTR · round 2</span></div>
+      <div id="bars"></div>
+      <figcaption>Mean over 20 seeds on the image split. The 171 fixed-route questions bypass library construction and remain at 60.23% in both rounds.</figcaption>
+    </figure>
+    <div id="data">
+      <h3>How much accuracy does a repair restore?</h3>
+      <p class="lead">STR pairs 500 image questions with nine controlled faults in visual tools. With Qwen3-VL-32B, FTR recovered 91.9% of the lost accuracy on average. Free-form replacement recovered 85.9%.</p>
+      <figure>
+        <a class="zoom" href="assets/recovery.webp"><img src="assets/recovery.webp" width="2182" height="875" loading="lazy" alt="On STR, FTR increases mean normalized recovery from 0.665 to 0.756 with GPT-4o and from 0.859 to 0.919 with Qwen3-VL-32B."></a>
+        <figcaption><b>Recovery and accuracy.</b> A recovery of 1 means the repaired tool reaches the clean library’s accuracy. For FTR with Qwen3-VL-32B, mean held-out answer accuracy is 20.9%.</figcaption>
+      </figure>
     </div>
-  </div></section>
-  <section class="section wrap" id="data"><div class="section-head"><div><div class="eyebrow">DATA RESOURCE</div><h2>STR: stress tests for visual reasoning.</h2></div><p>A compact benchmark of image-grounded questions paired with controlled capability faults and failure cases.</p></div>
-    <div class="data-grid"><div class="data-main"><div class="data-top"><div class="data-symbol">▦</div><div><h3>STR Dataset</h3><p>Structured test cases for tracing how faults in perception and measurement propagate to answers.</p></div><span class="dataset-badge">DATASET DETAILS</span></div><div class="data-stats"><div><b>500</b><span>questions</span></div><div><b>500</b><span>image references</span></div><div><b>9 + 1</b><span>admitted + dropped conditions</span></div><div><b>3</b><span>families · ratio / refsize / count</span></div></div><div class="condition-row"><span>FAULT FAMILIES</span><div><i>F1</i><i>F2</i><i>F3</i><i>F4</i><i>F5</i><i>F6</i><i>F7</i><i>F8</i><i>F9</i><i class="dropped">R1 · dropped</i></div></div><span class="text-link" id="license-status">External dataset link will be added here</span></div><aside class="data-aside"><div class="eyebrow">WHAT’S INSIDE</div><ul><li><b>questions.json</b><span>Question, answer, family, and image reference</span></li><li><b>conditions/F1–F9</b><span>Broken libraries and affected-question lists</span></li><li><b>failure_cases/</b><span>Returned versus expected outcomes</span></li><li><b>images/</b><span>Image files will be linked from the external dataset host</span></li></ul><div class="privacy-note"><span>↗</span> Data download link can be added after external hosting is ready.</div></aside></div>
-  </section>
-  <section class="release-section" id="release"><div class="wrap"><div class="section-head"><div><div class="eyebrow">OPEN RELEASE</div><h2>Reproducible pieces, ready to explore.</h2></div><p>Explore the code release and STR benchmark overview. The walkthrough above is illustrative and runs entirely in your browser.</p></div><div class="release-grid"><article class="release-card code-card"><div class="release-icon">{ }</div><div class="release-label">SOURCE CODE</div><h3>FTR repository</h3><p>Python implementation of rollout, failure diagnosis, refinement, and perception interfaces, with tests and run instructions.</p><div class="file-list"><span><i>PY</i> ftr/</span><span><i>JSON</i> configs/ · data/ · assets/</span><span><i>TEST</i> tests/</span></div><a class="button primary" href="https://github.com/XoomitLXH/FTR-project-site/releases/latest/download/ftr-anonymized.zip">Download source <span>↓</span></a></article><article class="release-card data-card"><div class="release-icon">▧</div><div class="release-label">BENCHMARK DATA</div><h3>STR dataset</h3><p>500 question records, image references, nine admitted fault conditions, and structured failure cases. Add your dataset-hosting link here when ready.</p><div class="file-list"><span><i>JSON</i> questions + manifests</span><span><i>IMG</i> image redistribution pending</span><span><i>CASE</i> 10 condition files</span></div><a class="button outline" href="#data">Dataset link coming soon</a></article></div><div class="repro-note"><b>Reproduce locally</b><code>python -m venv .venv &amp;&amp; source .venv/bin/activate<br>pip install -r requirements.txt<br>python -m unittest discover -s tests</code><span>Online model calls are optional and may incur provider charges. See the repository README for details.</span></div></div></section>
-</main><footer><div class="wrap foot"><a class="brand" href="#top"><span class="brandmark">F</span> FTR</a><span>Failure Trajectory Refinement · Code release and project page</span><a href="#top">Back to top ↑</a></div></footer><script src="script.js"></script></body></html>
+  </div>
+</section>
+<section class="band" id="release">
+  <div class="wrap">
+    <h2><span>05</span> Code and data</h2>
+    <div class="resources">
+      <article><h3>FTR source code</h3><p>Python implementation, configuration files, tests and instructions for reproducing the experiments.</p>
+      <a class="pill dark" href="https://github.com/XoomitLXH/FTR-project-site/releases/latest/download/ftr-anonymized.zip"><svg><use href="#code"/></svg>Download code ↓</a></article>
+      <article><h3>STR benchmark</h3><p>Reference-size and ratio questions for testing whether a repair generalizes to held-out images.</p>
+      <span id="dataset">External download coming soon</span></article>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="wrap"><span>FTR · Failure-Guided Tool Refinement</span><a href="#top">Back to top ↑</a></footer>
+<dialog aria-label="Paper figure"><div class="tools"><button id="enlarge">Zoom in</button><a id="original" target="_blank" rel="noopener">Open image ↗</a><button id="close" aria-label="Close figure">✕</button></div><div class="viewer"><img alt=""></div></dialog>
+</body>
+</html>
