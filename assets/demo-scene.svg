@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 530">
+<defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#eef5fb"/><stop offset="1" stop-color="#d8e5f1"/></linearGradient><linearGradient id="floor" x2="0" y2="1"><stop stop-color="#c5d4e0"/><stop offset="1" stop-color="#9db2c3"/></linearGradient></defs>
+<rect width="730" height="530" fill="url(#wall)"/><path d="M0 355 730 320v210H0Z" fill="url(#floor)"/><path d="M70 62h240v178H70z" fill="#fff" stroke="#c0d2e0" stroke-width="8"/><path d="M190 62v178M70 151h240" stroke="#c0d2e0" stroke-width="7"/><path d="M0 355 730 320M190 350l-28 180m326-195 61 175M0 433l730-65" stroke="#aec0ce" stroke-width="3" opacity=".6"/>
+<g fill="#4f8ebb"><path d="M386 250h103v120H386z"/><path d="M398 225h79v25h-79z"/><path d="M398 370v91m80-91v91" stroke="#335c79" stroke-width="10"/></g>
+<g fill="#51b89b"><path d="M510 245h92v125h-92z"/><path d="M523 219h66v26h-66z"/><path d="M522 370v91m67-91v91" stroke="#367965" stroke-width="10"/></g>
+<path d="M365 205h135v195H365zM495 225h125v190H495z" fill="none" stroke="#1b73b7" stroke-width="4" stroke-dasharray="10 8"/><circle cx="430" cy="293" r="8" fill="#0b62a3"/><circle cx="553" cy="302" r="8" fill="#149978"/>
+<text x="365" y="190" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#155d91">OBJECT A</text><text x="495" y="210" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#168266">OBJECT B</text></svg>
